@@ -1,0 +1,10 @@
+flask
+flask-cors
+ultralytics
+paddlepaddle==2.6.2
+paddleocr<3.0.0
+opencv-python-headless
+matplotlib
+numpy
+python-multipart
+gunicorn
