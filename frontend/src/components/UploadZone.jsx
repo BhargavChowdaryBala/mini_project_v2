@@ -120,12 +120,13 @@ const UploadZone = ({ onFileSelect, isLoading }) => {
                         exit={{ opacity: 0, scale: 0.95 }}
                         whileHover={!isLoading ? { scale: 1.02 } : {}}
                         className={`
-                            relative overflow-hidden rounded-3xl p-8 transition-all duration-300
+                            relative overflow-hidden rounded-3xl p-8 transition-all duration-300 cursor-pointer
                             ${isDragOver ? 'bg-gray-100 shadow-inner' : 'bg-[#e0e5ec] shadow-[9px_9px_16px_rgb(163,177,198,0.6),-9px_-9px_16px_rgba(255,255,255,0.5)]'}
                         `}
                         onDragOver={handleDragOver}
                         onDragLeave={handleDragLeave}
                         onDrop={handleDrop}
+                        onClick={handleUploadClick}
                     >
                         <input
                             type="file"
@@ -146,7 +147,7 @@ const UploadZone = ({ onFileSelect, isLoading }) => {
                                 )}
                             </div>
 
-                            <div className="text-center cursor-pointer" onClick={handleUploadClick}>
+                            <div className="text-center cursor-pointer" onClick={(e) => { e.stopPropagation(); handleUploadClick(); }}>
                                 <p className="text-lg font-semibold text-gray-700">
                                     {isLoading ? "Processing..." : "Drop image here"}
                                 </p>
@@ -163,7 +164,7 @@ const UploadZone = ({ onFileSelect, isLoading }) => {
 
                             {!isLoading && (
                                 <button
-                                    onClick={() => setIsCameraOpen(true)}
+                                    onClick={(e) => { e.stopPropagation(); setIsCameraOpen(true); }}
                                     className="flex items-center px-6 py-3 rounded-xl bg-[#e0e5ec] text-blue-600 font-semibold shadow-[6px_6px_10px_0_rgba(163,177,198,0.7),-6px_-6px_10px_0_rgba(255,255,255,0.8)] hover:text-blue-700 active:shadow-[inset_6px_6px_10px_0_rgba(163,177,198,0.7),inset_-6px_-6px_10px_0_rgba(255,255,255,0.8)] transition-all"
                                 >
                                     <Camera className="w-5 h-5 mr-2" />
